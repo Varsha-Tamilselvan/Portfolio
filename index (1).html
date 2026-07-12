@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Varsha — Data Science</title>
+<meta name="description" content="Varsha — Data Science postgraduate specializing in time-series forecasting, NLP, and LLM systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F8F5;
+    --paper-alt:#EEF0EA;
+    --ink:#16201C;
+    --ink-soft:#4B5750;
+    --navy:#1F3A5F;
+    --rust:#B8420F;
+    --sage:#4F7A5B;
+    --line:#D7DAD0;
+    --paper-rgb: 247,248,245;
+    --max-w: 920px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(var(--paper-rgb), 0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  #scrollProgress{
+    position:fixed;
+    top:0; left:0;
+    height:2px;
+    width:0%;
+    background:linear-gradient(90deg, var(--sage), var(--navy) 55%, var(--rust));
+    z-index:101;
+    transition:width 0.08s linear;
+  }
+  .nav-inner{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:16px 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-logo{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:1.05rem;
+  }
+  .nav-logo span{color:var(--rust);}
+  .nav-links{
+    display:flex;
+    gap:28px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+  }
+  .nav-links a{
+    color:var(--ink-soft);
+    position:relative;
+    padding-bottom:2px;
+  }
+  .nav-links a:hover{color:var(--navy);}
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-3px;
+    width:0; height:1px;
+    background:var(--rust);
+    transition:width 0.25s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-links a.active{color:var(--navy);}
+  .nav-links a.active::after{width:100%; background:var(--navy);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed;
+      top:56px; left:0; right:0;
+      background:var(--paper);
+      border-bottom:1px solid var(--line);
+      flex-direction:column;
+      gap:0;
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.3s ease;
+    }
+    .nav-links.open{max-height:320px;}
+    .nav-links a{
+      padding:14px 28px;
+      border-top:1px solid var(--line);
+    }
+    .nav-toggle{
+      display:block;
+      background:none;
+      border:1px solid var(--line);
+      border-radius:4px;
+      padding:6px 10px;
+      font-family:'IBM Plex Mono', monospace;
+      font-size:0.75rem;
+      color:var(--ink);
+    }
+  }
+
+  /* ---------- HERO ---------- */
+  @keyframes floatBlob{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    50%{ transform:translate(18px,-24px) scale(1.06); }
+  }
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(18px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @keyframes dotPulse{
+    0%,100%{ box-shadow:0 0 0 3px rgba(79,122,91,0.15); }
+    50%{ box-shadow:0 0 0 7px rgba(79,122,91,0.06); }
+  }
+
+  .hero{
+    position:relative;
+    padding:150px 0 90px;
+    overflow:hidden;
+  }
+  .hero-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.16;
+    pointer-events:none;
+    z-index:0;
+    animation:floatBlob 11s ease-in-out infinite;
+  }
+  .hero-blob.b1{
+    width:340px;height:340px;
+    background:var(--navy);
+    top:-120px; right:-60px;
+  }
+  .hero-blob.b2{
+    width:260px;height:260px;
+    background:var(--rust);
+    bottom:-100px; left:-60px;
+    animation-delay:-4s;
+  }
+  .hero-blob.b3{
+    width:200px;height:200px;
+    background:var(--sage);
+    top:40%; right:12%;
+    animation-delay:-7s;
+  }
+  .hero .wrap{position:relative; z-index:1;}
+
+  .load-in{
+    opacity:0;
+    animation:fadeUp 0.8s cubic-bezier(.22,1,.36,1) forwards;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-blob{animation:none;}
+    .load-in{animation:none; opacity:1;}
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--sage);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .hero-eyebrow::before{
+    content:'';
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--sage);
+    display:inline-block;
+    animation:dotPulse 2.2s ease-in-out infinite;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 4.6rem);
+    line-height:1.02;
+    font-weight:700;
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--navy);
+  }
+  .hero p.lede{
+    max-width:560px;
+    font-size:1.08rem;
+    color:var(--ink-soft);
+    margin-bottom:36px;
+  }
+  .hero-cta{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:64px;
+  }
+  .btn{
+    position:relative;
+    overflow:hidden;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    padding:12px 22px;
+    border-radius:3px;
+    border:1px solid var(--ink);
+    transition:transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .btn::before{
+    content:'';
+    position:absolute;
+    top:0; left:-100%;
+    width:60%; height:100%;
+    background:linear-gradient(115deg, transparent, rgba(255,255,255,0.35), transparent);
+    transition:left 0.55s ease;
+  }
+  .btn:hover::before{ left:130%; }
+  .btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px -8px rgba(22,32,28,0.28);
+  }
+  .btn:active{ transform:translateY(0); }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{
+    background:var(--navy);
+    border-color:var(--navy);
+  }
+  .btn-ghost:hover{
+    background:var(--ink);
+    color:var(--paper);
+  }
+
+  .clean-wrap{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:var(--paper);
+    overflow:hidden;
+    box-shadow:0 24px 48px -28px rgba(22,32,28,0.28);
+  }
+  .clean-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 18px;
+    background:var(--paper-alt);
+    border-bottom:1px solid var(--line);
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .label-raw{
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .label-raw .badge{
+    font-size:0.65rem;
+    color:var(--rust);
+    border:1px solid var(--rust);
+    border-radius:20px;
+    padding:2px 9px;
+  }
+  .label-clean{
+    font-size:0.72rem;
+    color:var(--sage);
+  }
+
+  .clean-stage{
+    position:relative;
+    display:flex;
+    height:210px;
+  }
+  .messy-zone{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+    border-right:1px dashed var(--line);
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(75,87,80,0.06) 30px),
+      repeating-linear-gradient(90deg, transparent, transparent 29px, rgba(75,87,80,0.06) 30px);
+  }
+  .frag{
+    position:absolute;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    white-space:nowrap;
+    user-select:none;
+    animation:fragFlicker 6s ease-in-out infinite;
+  }
+  .frag.err{ color:var(--rust); }
+  @keyframes fragFlicker{
+    0%, 88%, 100%{ filter:none; }
+    92%{ filter:blur(0.4px); }
+    94%{ opacity:0.15; }
+  }
+
+  .scan-line{
+    position:absolute;
+    top:0; bottom:0;
+    left:0%;
+    width:3px;
+    background:linear-gradient(180deg, transparent, var(--sage) 35%, var(--navy) 65%, transparent);
+    box-shadow:0 0 16px 2px rgba(79,122,91,0.55);
+    animation:scanSweep 6s ease-in-out infinite;
+    z-index:2;
+  }
+  @keyframes scanSweep{
+    0%, 100%{ left:2%; opacity:0.9; }
+    50%{ left:96%; opacity:0.9; }
+  }
+
+  .clean-zone{
+    flex:1;
+    display:flex;
+    align-items:flex-end;
+    gap:8px;
+    padding:22px 22px 0;
+  }
+  .clean-bar-item{
+    flex:1;
+    background:linear-gradient(180deg, var(--navy), rgba(31,58,95,0.75));
+    border-radius:3px 3px 0 0;
+    transition:transform 0.25s ease;
+  }
+  .clean-bar-item.accent{
+    background:linear-gradient(180deg, var(--rust), rgba(184,66,15,0.75));
+  }
+  .clean-wrap:hover .clean-bar-item{ transform:scaleY(1.03); transform-origin:bottom; }
+
+  @media (prefers-reduced-motion: reduce){
+    .scan-line{ animation:none; left:50%; }
+    .frag{ animation:none; }
+  }
+  @media (max-width:640px){
+    .clean-stage{ height:170px; }
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{
+    padding:86px 0;
+    border-top:1px solid var(--line);
+  }
+  section.alt{background:var(--paper-alt);}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:44px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    color:var(--rust);
+  }
+  .section-head h2{
+    font-size:1.7rem;
+    font-weight:600;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in{opacity:1; transform:none;}
+
+  .reveal-item{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity 0.6s cubic-bezier(.22,1,.36,1), transform 0.6s cubic-bezier(.22,1,.36,1);
+  }
+  .reveal-item.in{opacity:1; transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .reveal-item{opacity:1; transform:none; transition:none;}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:48px;
+  }
+  .about-grid p{color:var(--ink-soft); margin-bottom:16px;}
+  .about-grid p:last-child{margin-bottom:0;}
+  .stat-list{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    border-left:1px solid var(--line);
+    padding-left:20px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+  }
+  .stat-list .num{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.6rem;
+    color:var(--navy);
+    display:block;
+  }
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- EXPERIENCE (log entries) ---------- */
+  .log{
+    display:flex;
+    flex-direction:column;
+  }
+  .log-entry{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:24px;
+    padding:26px 0;
+    border-top:1px dashed var(--line);
+    transition:padding-left 0.3s ease;
+  }
+  .log-entry:hover{ padding-left:10px; }
+  .log-entry:first-child{border-top:none;}
+  .log-entry h3{ transition:color 0.2s ease; }
+  .log-entry:hover h3{ color:var(--navy); }
+  .log-time{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    padding-top:3px;
+  }
+  .log-entry h3{
+    font-size:1.15rem;
+    margin-bottom:2px;
+  }
+  .log-role{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--sage);
+    margin-bottom:12px;
+    display:block;
+  }
+  .log-entry ul{
+    padding-left:18px;
+    color:var(--ink-soft);
+    font-size:0.95rem;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .log-entry li::marker{color:var(--rust);}
+  @media (max-width:640px){
+    .log-entry{grid-template-columns:1fr; gap:6px;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .proj-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+    perspective:1000px;
+  }
+  .proj-card{
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px;
+    background:var(--paper);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    transition:border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    transform-style:preserve-3d;
+    will-change:transform;
+  }
+  section.alt .proj-card{background:var(--paper-alt);}
+  .proj-card:hover{
+    border-color:var(--navy);
+    box-shadow:0 20px 34px -20px rgba(31,58,95,0.35);
+  }
+  .proj-card h3{ transition:color 0.2s ease; }
+  .proj-card:hover h3{ color:var(--navy); }
+  .proj-card .tag-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink-soft);
+  }
+  .proj-card h3{font-size:1.15rem;}
+  .proj-date{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--rust);
+  }
+  .proj-card p{color:var(--ink-soft); font-size:0.93rem;}
+  @media (max-width:720px){
+    .proj-grid{grid-template-columns:1fr;}
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skill-groups{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px 40px;
+  }
+  .skill-group h3{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--navy);
+    margin-bottom:12px;
+    font-weight:500;
+  }
+  .skill-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill-pills span{
+    font-size:0.85rem;
+    padding:6px 12px;
+    background:var(--paper-alt);
+    border-radius:4px;
+    color:var(--ink);
+    display:inline-block;
+    transition:background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  section.alt .skill-pills span{background:var(--paper);}
+  .skill-pills span:hover{
+    background:var(--navy);
+    color:var(--paper);
+    transform:translateY(-2px);
+  }
+  @media (max-width:640px){
+    .skill-groups{grid-template-columns:1fr;}
+  }
+
+  /* ---------- EDUCATION / CERTS ---------- */
+  .edu-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:20px 0;
+    border-top:1px dashed var(--line);
+    gap:16px;
+    flex-wrap:wrap;
+    transition:padding-left 0.25s ease;
+  }
+  .edu-row:hover{ padding-left:8px; }
+  .edu-row h3{ transition:color 0.2s ease; }
+  .edu-row:hover h3{ color:var(--navy); }
+  .edu-row:first-child{border-top:none;}
+  .edu-row h3{font-size:1.05rem;}
+  .edu-sub{color:var(--ink-soft); font-size:0.88rem;}
+  .edu-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+    text-align:right;
+  }
+  .cert-list{margin-top:36px;}
+  .cert-list h3.label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--navy);
+    margin-bottom:14px;
+    font-weight:500;
+  }
+  .cert-item{
+    display:flex;
+    justify-content:space-between;
+    padding:12px 0;
+    border-top:1px dashed var(--line);
+    font-size:0.92rem;
+    flex-wrap:wrap;
+    gap:8px;
+    transition:padding-left 0.25s ease;
+  }
+  .cert-item:hover{ padding-left:8px; }
+  .cert-item span:last-child{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    padding:90px 0 50px;
+    text-align:center;
+  }
+  footer .hero-eyebrow{justify-content:center;}
+  footer h2{
+    font-size:clamp(2rem, 6vw, 3rem);
+    margin-bottom:20px;
+  }
+  footer p{
+    color:var(--ink-soft);
+    max-width:480px;
+    margin:0 auto 34px;
+  }
+  .contact-links{
+    display:flex;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:60px;
+  }
+  .foot-bottom{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-top:24px;
+  }
+
+  ::selection{background:var(--rust); color:var(--paper);}
+
+  :focus-visible{
+    outline:2px solid var(--rust);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div id="scrollProgress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">VARSHA<span>.</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">MENU</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <div class="wrap">
+    <div class="hero-eyebrow load-in" style="animation-delay:0.05s">Available for full-time roles</div>
+    <h1 class="load-in" style="animation-delay:0.15s">Forecasting signal <em>from</em> noisy data.</h1>
+    <p class="lede load-in" style="animation-delay:0.28s">I'm Varsha, a Data Science postgraduate building time-series forecasting models, NLP pipelines, and LLM-powered systems — currently at Biocon Biologics, previously at Blubridge Technologies.</p>
+    <div class="hero-cta load-in" style="animation-delay:0.4s">
+      <a href="#projects" class="btn btn-primary">View projects →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <div class="clean-wrap load-in" id="chartWrap" style="animation-delay:0.52s">
+      <div class="clean-header">
+        <span class="label-raw mono">raw_data.csv <span class="badge">missing · malformed</span></span>
+        <span class="label-clean mono">insight.ready() ✓</span>
+      </div>
+      <div class="clean-stage">
+        <div class="messy-zone">
+          <span class="scan-line"></span>
+          <span class="frag" style="top:12%; left:8%; transform:rotate(-6deg); opacity:.55; animation-delay:.2s;">NaN</span>
+          <span class="frag" style="top:62%; left:14%; transform:rotate(4deg); opacity:.4; animation-delay:.6s;">###</span>
+          <span class="frag err" style="top:30%; left:32%; transform:rotate(-3deg); opacity:.7; animation-delay:1s;">null</span>
+          <span class="frag" style="top:78%; left:40%; transform:rotate(7deg); opacity:.5; animation-delay:1.4s;">0.0</span>
+          <span class="frag err" style="top:8%; left:52%; transform:rotate(5deg); opacity:.6; animation-delay:1.8s;">err</span>
+          <span class="frag" style="top:45%; left:6%; transform:rotate(2deg); opacity:.45; animation-delay:2.2s;">?</span>
+          <span class="frag" style="top:88%; left:20%; transform:rotate(-8deg); opacity:.5; animation-delay:2.6s;">N/A</span>
+          <span class="frag err" style="top:20%; left:70%; transform:rotate(-4deg); opacity:.6; animation-delay:3s;">####</span>
+          <span class="frag" style="top:55%; left:58%; transform:rotate(6deg); opacity:.4; animation-delay:3.4s;">-1</span>
+          <span class="frag" style="top:70%; left:75%; transform:rotate(-5deg); opacity:.5; animation-delay:3.8s;">NaN</span>
+          <span class="frag err" style="top:38%; left:82%; transform:rotate(3deg); opacity:.55; animation-delay:4.2s;">null</span>
+        </div>
+        <div class="clean-zone">
+          <div class="clean-bar-item" style="height:26%;"></div>
+          <div class="clean-bar-item" style="height:42%;"></div>
+          <div class="clean-bar-item" style="height:34%;"></div>
+          <div class="clean-bar-item" style="height:56%;"></div>
+          <div class="clean-bar-item" style="height:48%;"></div>
+          <div class="clean-bar-item accent" style="height:70%;"></div>
+          <div class="clean-bar-item" style="height:62%;"></div>
+          <div class="clean-bar-item" style="height:82%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">01</span>
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal-item">
+        <p>I work at the intersection of statistical modeling and applied NLP — building pipelines that turn messy, large-scale data into something a model, or a business, can actually use. My recent work spans time-series forecasting for R&amp;D processes, large-scale scientific text preprocessing, and retrieval-augmented systems for document QA.</p>
+        <p>I care about the plumbing as much as the model: data quality, evaluation rigor, and pipelines that hold up at scale. Outside of core ML, I've built dashboards, on-device inference apps, and full end-to-end RAG systems from scratch.</p>
+      </div>
+      <div class="stat-list reveal-item">
+        <div><span class="num"><span class="counter" data-target="5" data-decimals="0">0</span>&nbsp;TB</span>arXiv data processed into LLM-ready training corpus</div>
+        <div><span class="num"><span class="counter" data-target="50" data-decimals="0">0</span>%</span>better data retention vs. LLaMA baseline pipelines</div>
+        <div><span class="num"><span class="counter" data-target="8.8" data-decimals="1">0</span></span>CGPA in M.Sc. Data Science, SASTRA University</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">02</span>
+      <h2>Experience</h2>
+    </div>
+    <div class="log">
+      <div class="log-entry reveal-item">
+        <div class="log-time">JUL 2026 —<br>PRESENT</div>
+        <div>
+          <h3>Biocon Biologics Limited</h3>
+          <span class="log-role">Data Science Apprentice · Process Sciences (R&amp;D)</span>
+          <ul>
+            <li>Developing time-series forecasting models for R&amp;D process data, inspired by IBM's Tiny Time Mixer (TTM) architecture, to support predictive analytics.</li>
+            <li>Designed and built multiple Power BI dashboards for HR, enabling data-driven insight into workforce trends.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="log-entry reveal-item">
+        <div class="log-time">JAN 2026 —<br>APR 2026</div>
+        <div>
+          <h3>Blubridge Technologies Pvt Ltd</h3>
+          <span class="log-role">AI/ML Research Intern</span>
+          <ul>
+            <li>Processed 5 TB of arXiv LaTeX data from AWS S3 into 450 GB of structured, LLM-ready training data using pylatexenc — 50% better retention than LLaMA baseline pipelines.</li>
+            <li>Built a two-stage quality evaluation pipeline (LLaMA 3.1 8B synthetic annotation + DeBERTa teacher scoring), validated by training a 530M-parameter OLMo model that beat the Common Pile benchmark on perplexity.</li>
+            <li>Built scalable GCP pipelines to collect large-scale news data from GDELT and Hacker News using Scrapy and Resiliparse.</li>
+            <li>Designed a multi-stage filtering system — language detection, heuristics, and a custom FastText classifier — for high-quality NLP training output.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">03</span>
+      <h2>Personal Projects</h2>
+    </div>
+    <div class="proj-grid">
+      <div class="proj-card reveal-item">
+        <div class="proj-date mono">MAY 2026</div>
+        <h3>Retrivara — Document QA System</h3>
+        <p>An end-to-end RAG system that lets users upload PDF and DOCX files and ask natural language questions, with answers grounded in the document content via vector search.</p>
+        <p>Full pipeline orchestrated with LangChain — ingestion, chunking, Sentence Transformer embeddings, retrieval, and LLM-based answer generation behind a Streamlit frontend.</p>
+        <div class="tag-row">
+          <span class="tag">LangChain</span>
+          <span class="tag">ChromaDB</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">Streamlit</span>
+        </div>
+      </div>
+      <div class="proj-card reveal-item">
+        <div class="proj-date mono">JUN 2026</div>
+        <h3>CareSense — Clinical Intelligence</h3>
+        <p>A privacy-first healthcare web app that runs a locally hosted Llama 3.2 model to generate clinical remarks from patient lab results — glucose, hemoglobin, cholesterol — with all data kept on-device.</p>
+        <p>Flask and SQLAlchemy power the backend, re-running inference automatically whenever a record is updated.</p>
+        <div class="tag-row">
+          <span class="tag">Llama 3.2</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">Flask</span>
+          <span class="tag">SQLAlchemy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">04</span>
+      <h2>Skills</h2>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal-item">
+        <h3>Languages &amp; Databases</h3>
+        <div class="skill-pills">
+          <span>Python</span><span>SQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-group reveal-item">
+        <h3>ML &amp; AI</h3>
+        <div class="skill-pills">
+          <span>Statistical Modeling</span><span>Deep Learning</span><span>NLP</span><span>LLM Fine-tuning</span><span>Generative AI</span><span>Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="skill-group reveal-item">
+        <h3>LLM &amp; App Frameworks</h3>
+        <div class="skill-pills">
+          <span>LangChain</span><span>RAG</span><span>HuggingFace Transformers</span><span>Streamlit</span><span>Scikit-learn</span><span>PyTorch</span>
+        </div>
+      </div>
+      <div class="skill-group reveal-item">
+        <h3>Cloud &amp; Data Platforms</h3>
+        <div class="skill-pills">
+          <span>Google Cloud Platform</span><span>AWS S3</span><span>BigQuery</span>
+        </div>
+      </div>
+      <div class="skill-group reveal-item">
+        <h3>Data Analysis</h3>
+        <div class="skill-pills">
+          <span>EDA</span><span>Pandas</span><span>NumPy</span><span>Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group reveal-item">
+        <h3>MLOps &amp; Dev Tools</h3>
+        <div class="skill-pills">
+          <span>ML Pipeline Design</span><span>Model Evaluation</span><span>Automated QC</span><span>Git</span><span>GitHub</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="section-num mono">05</span>
+      <h2>Education</h2>
+    </div>
+    <div>
+      <div class="edu-row reveal-item">
+        <div>
+          <h3>M.Sc. in Data Science</h3>
+          <div class="edu-sub">SASTRA University</div>
+        </div>
+        <div class="edu-meta">2023 – 2025<br>CGPA 8.8 / 10</div>
+      </div>
+      <div class="edu-row reveal-item">
+        <div>
+          <h3>B.Sc. in Mathematics</h3>
+          <div class="edu-sub">Sri Paramakalyani College</div>
+        </div>
+        <div class="edu-meta">2020 – 2023<br>CGPA 8.8 / 10</div>
+      </div>
+
+      <div class="cert-list reveal-item">
+        <h3 class="label">Certifications</h3>
+        <div class="cert-item">
+          <span>Artificial Intelligence on Microsoft Azure — Microsoft</span>
+          <span>SEP 2025</span>
+        </div>
+        <div class="cert-item">
+          <span>Data Analysis and Visualization with Power BI — Microsoft</span>
+          <span>DEC 2024</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="hero-eyebrow">Let's talk</div>
+    <h2>Building something with<br>data? Let's talk.</h2>
+    <p>Open to full-time data science and ML roles. Reach out by email or connect on LinkedIn — I usually reply within a day.</p>
+    <div class="contact-links">
+      <a href="mailto:varshat1133@gmail.com" class="btn btn-primary">Email me →</a>
+      <a href="https://linkedin.com/in/varshatamilselvan" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/Varsha-Tamilselvan" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+    <div class="foot-bottom">
+      Bangalore, India · +91-7397645516 · varshat1133@gmail.com
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll reveal, single .reveal blocks
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(r => io.observe(r));
+
+  // Staggered reveal-item groups: delay computed from position among siblings
+  const itemGroups = new Map();
+  document.querySelectorAll('.reveal-item').forEach(el => {
+    const parent = el.parentElement;
+    if(!itemGroups.has(parent)) itemGroups.set(parent, []);
+    itemGroups.get(parent).push(el);
+  });
+  itemGroups.forEach(items => {
+    items.forEach((el, idx) => {
+      el.style.transitionDelay = prefersReducedMotion ? '0ms' : (idx * 100) + 'ms';
+    });
+  });
+  const itemIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        itemIO.unobserve(entry.target);
+        // trigger any counters inside
+        entry.target.querySelectorAll('.counter').forEach(runCounter);
+        if(entry.target.classList.contains('counter')) runCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal-item').forEach(el => itemIO.observe(el));
+
+  // Animated number counters
+  function runCounter(el){
+    if(el.dataset.done) return;
+    el.dataset.done = '1';
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    if(prefersReducedMotion){
+      el.textContent = target.toFixed(decimals);
+      return;
+    }
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = val.toFixed(decimals);
+      if(p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Scroll progress bar
+  const progressBar = document.getElementById('scrollProgress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+  }
+  document.addEventListener('scroll', updateProgress, { passive:true });
+  updateProgress();
+
+  // Active nav link highlighting
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+  const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const navIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = '#' + entry.target.id;
+      const link = navAnchors.find(a => a.getAttribute('href') === id);
+      if(!link) return;
+      if(entry.isIntersecting){
+        navAnchors.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => navIO.observe(s));
+
+  // Subtle tilt on project cards
+  if(!prefersReducedMotion){
+    document.querySelectorAll('.proj-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-4px) rotateX(${(-py*4).toFixed(2)}deg) rotateY(${(px*4).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Gentle parallax on hero chart
+    const chartWrap = document.getElementById('chartWrap');
+    if(chartWrap){
+      document.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if(y < 700){
+          chartWrap.style.transform = `translateY(${y * 0.06}px)`;
+        }
+      }, { passive:true });
+    }
+  }
+
+  // Dirty-to-clean visual is pure CSS animation (scan-line sweep + fragment flicker),
+  // no JS needed beyond the parallax hook below.
+</script>
+
+</body>
+</html>
